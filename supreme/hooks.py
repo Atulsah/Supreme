@@ -5,6 +5,12 @@ app_description = "Custome app for Supreme"
 app_email = "atul.sah7@gmail.com"
 app_license = "mit"
 
+
+fixtures = [
+    {"dt": "Custom Field", "filters": [["dt", "in", ["Item", "Work Order", "Stock Entry"]]]},
+    {"dt": "Property Setter", "filters": [["doc_type", "in", ["Item", "Work Order", "Stock Entry"]]]},
+]
+
 # Apps
 # ------------------
 
