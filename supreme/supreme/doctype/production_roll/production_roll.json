@@ -23,7 +23,8 @@
   "gsm",
   "actual_gsm",
   "is_packed",
-  "is_printed"
+  "is_printed",
+  "is_consumed"
  ],
  "fields": [
   {
@@ -134,13 +135,20 @@
    "fieldname": "is_printed",
    "fieldtype": "Check",
    "label": "Is Printed"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "0",
+   "fieldname": "is_consumed",
+   "fieldtype": "Check",
+   "label": "Is Consumed"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-09-28 13:42:01.195852",
+ "modified": "2026-09-28 16:58:14.431694",
  "modified_by": "Administrator",
  "module": "Supreme",
  "name": "Production Roll",
