@@ -9,6 +9,24 @@ app_license = "mit"
 fixtures = [
     {"dt": "Custom Field", "filters": [["dt", "in", ["Item", "Work Order", "Stock Entry"]]]},
     {"dt": "Property Setter", "filters": [["doc_type", "in", ["Item", "Work Order", "Stock Entry"]]]},
+    {
+        "dt": "Server Script",
+        "filters": [["name", "in", [
+            "SGPL Leave Year End EL to CL",
+            "SGPL Leave Waterfall EL-CL-LWP",
+            "SGPL Leave Cancel Sync",
+            "SGPL CL Encashment 56 Days",
+            "Production Roll Server Script",
+            "Batch Server Script"
+        ]]],
+    },
+    {
+        "dt": "Client Script",
+        "filters": [["name", "in", [
+            "Custome Job Card",
+            "Custom Sales Order"
+        ]]],
+    }
 ]
 
 # Apps
