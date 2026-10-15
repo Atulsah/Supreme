@@ -24,7 +24,7 @@ fixtures = [
         "dt": "Client Script",
         "filters": [["name", "in", [
             "Custome Job Card",
-            "Custom Sales Order"
+            "Custom Sales Order" 
         ]]],
     }
 ]
