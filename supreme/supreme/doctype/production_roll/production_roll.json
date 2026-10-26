@@ -12,19 +12,35 @@
   "roll_name",
   "batch",
   "job_card",
+  "work_order",
   "parent_roll",
+  "root_roll",
+  "item_code",
+  "item_name",
+  "finished_item",
   "qty",
   "uom",
+  "thickness",
+  "quality_status",
+  "paper_roll",
+  "design_no",
+  "shade",
   "column_break_ohfl",
   "workstation",
+  "workstation_type",
   "roll_no",
   "length",
   "width",
   "gsm",
   "actual_gsm",
+  "weight",
+  "rework_reason",
+  "delivery_note",
+  "company",
   "is_packed",
   "is_printed",
-  "is_consumed"
+  "is_consumed",
+  "is_dispatched"
  ],
  "fields": [
   {
@@ -59,8 +75,18 @@
   {
    "fieldname": "job_card",
    "fieldtype": "Link",
+   "in_standard_filter": 1,
    "label": "Job Card",
    "options": "Job Card"
+  },
+  {
+   "fetch_from": "job_card.work_order",
+   "fieldname": "work_order",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Work Order",
+   "options": "Work Order",
+   "read_only": 1
   },
   {
    "fieldname": "parent_roll",
@@ -69,12 +95,43 @@
    "options": "Production Roll"
   },
   {
+   "fieldname": "root_roll",
+   "fieldtype": "Link",
+   "label": "Card Line Roll",
+   "options": "Production Roll",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "item_code",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item (this stage)",
+   "options": "Item",
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "item_code.item_name",
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "batch.item",
+   "fieldname": "finished_item",
+   "fieldtype": "Link",
+   "label": "Finished Good Item",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
    "fieldname": "qty",
    "fieldtype": "Float",
    "label": "Quantity",
    "precision": "2",
-   "read_only": 1,
-   "read_only_depends_on": "length * width;"
+   "read_only": 1
   },
   {
    "default": "Square Meter",
@@ -82,6 +139,36 @@
    "fieldtype": "Link",
    "label": "UOM",
    "options": "UOM"
+  },
+  {
+   "fieldname": "thickness",
+   "fieldtype": "Float",
+   "label": "Thickness (mm)",
+   "precision": "2"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "OK",
+   "fieldname": "quality_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Quality Status",
+   "options": "\nOK\nRework\nCut Piece\nReject"
+  },
+  {
+   "fieldname": "paper_roll",
+   "fieldtype": "Data",
+   "label": "Paper Roll No"
+  },
+  {
+   "fieldname": "design_no",
+   "fieldtype": "Data",
+   "label": "Design No"
+  },
+  {
+   "fieldname": "shade",
+   "fieldtype": "Data",
+   "label": "Shade"
   },
   {
    "fieldname": "column_break_ohfl",
@@ -94,6 +181,13 @@
    "options": "Workstation"
   },
   {
+   "fetch_from": "workstation.workstation_type",
+   "fieldname": "workstation_type",
+   "fieldtype": "Data",
+   "label": "Process",
+   "read_only": 1
+  },
+  {
    "fieldname": "roll_no",
    "fieldtype": "Data",
    "label": "Roll No"
@@ -102,7 +196,7 @@
    "fieldname": "length",
    "fieldtype": "Float",
    "label": "Length",
-   "precision": "0"
+   "precision": "2"
   },
   {
    "fieldname": "width",
@@ -121,6 +215,34 @@
    "fieldtype": "Float",
    "label": "Actual GSM",
    "precision": "0"
+  },
+  {
+   "fieldname": "weight",
+   "fieldtype": "Float",
+   "label": "Weight (kg)",
+   "precision": "2"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "rework_reason",
+   "fieldtype": "Data",
+   "label": "Rework / Cut Reason"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "delivery_note",
+   "fieldtype": "Link",
+   "label": "Delivery Note",
+   "options": "Delivery Note",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "job_card.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
   },
   {
    "allow_on_submit": 1,
@@ -142,13 +264,21 @@
    "fieldname": "is_consumed",
    "fieldtype": "Check",
    "label": "Is Consumed"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "0",
+   "fieldname": "is_dispatched",
+   "fieldtype": "Check",
+   "label": "Is Dispatched",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-09-28 16:58:14.431694",
+ "modified": "2026-10-26 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Supreme",
  "name": "Production Roll",

@@ -29,6 +29,12 @@ fixtures = [
     }
 ]
 
+doc_events = {
+    "Work Order": {"on_trash": "supreme.api.delete_production_roll"},
+    "Job Card": {"on_trash": "supreme.api.delete_production_roll"},
+    "Batch": {"on_trash": "supreme.api.delete_production_roll"},
+}
+
 # Apps
 # ------------------
 
