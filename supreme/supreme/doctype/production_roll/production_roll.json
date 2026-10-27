@@ -11,13 +11,14 @@
   "amended_from",
   "roll_name",
   "batch",
+  "finished_item",
+  "operation",
+  "item_code",
+  "item_name",
   "job_card",
   "work_order",
   "parent_roll",
   "root_roll",
-  "item_code",
-  "item_name",
-  "finished_item",
   "qty",
   "uom",
   "thickness",
@@ -106,10 +107,10 @@
    "fieldname": "item_code",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "Item (this stage)",
+   "label": "Semi-finished Item (this stage)",
    "options": "Item",
-   "read_only": 1,
-   "search_index": 1
+   "search_index": 1,
+   "read_only": 1
   },
   {
    "fetch_from": "item_code.item_name",
@@ -119,12 +120,13 @@
    "read_only": 1
   },
   {
-   "fetch_from": "batch.item",
    "fieldname": "finished_item",
    "fieldtype": "Link",
-   "label": "Finished Good Item",
+   "label": "Finished Item (final product)",
    "options": "Item",
-   "read_only": 1
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
   },
   {
    "fieldname": "qty",
@@ -207,7 +209,7 @@
   {
    "fieldname": "gsm",
    "fieldtype": "Float",
-   "label": "GSM",
+   "label": "Planned GSM",
    "precision": "0"
   },
   {
@@ -272,13 +274,24 @@
    "fieldtype": "Check",
    "label": "Is Dispatched",
    "read_only": 1
+  },
+  {
+   "fetch_from": "job_card.operation",
+   "fieldname": "operation",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Operation (this stage)",
+   "options": "Operation",
+   "read_only": 1,
+   "search_index": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-10-26 10:00:00.000000",
+ "modified": "2026-10-27 17:30:00.000000",
  "modified_by": "Administrator",
  "module": "Supreme",
  "name": "Production Roll",
