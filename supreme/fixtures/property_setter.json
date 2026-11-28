@@ -1,6 +1,22 @@
 [
  {
   "default_value": null,
+  "doc_type": "Item",
+  "docstatus": 0,
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
+  "field_name": "is_sales_item",
+  "is_system_generated": 1,
+  "modified": "2026-11-18 14:52:44.921467",
+  "module": null,
+  "name": "Item-is_sales_item-allow_in_quick_entry",
+  "property": "allow_in_quick_entry",
+  "property_type": "Check",
+  "row_name": null,
+  "value": "1"
+ },
+ {
+  "default_value": null,
   "doc_type": "Stock Entry",
   "docstatus": 0,
   "doctype": "Property Setter",
