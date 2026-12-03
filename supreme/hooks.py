@@ -19,9 +19,9 @@ fixtures = [
     {
         "dt": "Custom Field",
         "or_filters": [
-            # Purane: Item, Work Order, Stock Entry ke saare custom fields
-            ["dt", "in", ["Item", "Work Order", "Stock Entry"]],
-            # Naye: Item Batch Series wale fields
+            # Item, Work Order, Stock Entry, Employee ke saare custom fields
+            ["dt", "in", ["Item", "Work Order", "Stock Entry", "Employee"]],
+            # Item Batch Series wale fields
             ["name", "in", [
                 "Batch-custom_batch_series",
                 "Purchase Receipt Item-custom_batch_series",
@@ -29,9 +29,17 @@ fixtures = [
                 "Stock Entry Detail-custom_batch_series",
                 "Stock Reconciliation Item-custom_batch_series",
             ]],
+            # Jis bhi field ka "Module (for export)" = Supreme ho
+            ["module", "=", "Supreme"],
         ],
     },
-    {"dt": "Property Setter", "filters": [["doc_type", "in", ["Item", "Work Order", "Stock Entry"]]]},
+    {
+        "dt": "Property Setter",
+        "or_filters": [
+            ["doc_type", "in", ["Item", "Work Order", "Stock Entry", "Employee"]],
+            ["module", "=", "Supreme"],
+        ],
+    },
     {
         "dt": "Server Script",
         "filters": [["name", "in", [
