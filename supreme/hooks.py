@@ -19,8 +19,8 @@ fixtures = [
     {
         "dt": "Custom Field",
         "or_filters": [
-            # Item, Work Order, Stock Entry, Employee ke saare custom fields
-            ["dt", "in", ["Item", "Work Order", "Stock Entry", "Employee"]],
+            # Item, Work Order, Stock Entry, Employee, Sales Order ke saare custom fields
+            ["dt", "in", ["Item", "Work Order", "Stock Entry", "Employee", "Sales Order"]],
             # Item Batch Series wale fields
             ["name", "in", [
                 "Batch-custom_batch_series",
@@ -36,7 +36,7 @@ fixtures = [
     {
         "dt": "Property Setter",
         "or_filters": [
-            ["doc_type", "in", ["Item", "Work Order", "Stock Entry", "Employee"]],
+            ["doc_type", "in", ["Item", "Work Order", "Stock Entry", "Employee", "Sales Order"]],
             ["module", "=", "Supreme"],
         ],
     },
