@@ -49,6 +49,7 @@ fixtures = [
             "SGPL CL Encashment 56 Days",
             "Production Roll Server Script",
             "Batch Server Script",
+            "ServerScript - Stock Entry",
         ]]],
     },
     {
