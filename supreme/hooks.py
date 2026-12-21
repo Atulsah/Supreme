@@ -50,6 +50,9 @@ fixtures = [
             "Production Roll Server Script",
             "Batch Server Script",
             "ServerScript - Stock Entry",
+            "Delivery Note roll check",
+            "Delivery Note mark rolls dispatched",
+            "Delivery Note release rolls",
         ]]],
     },
     {
@@ -57,6 +60,8 @@ fixtures = [
         "filters": [["name", "in", [
             "Custome Job Card",
             "Custom Sales Order",
+            "Delivery Note Client Script",
+            
         ]]],
     },
 ]
