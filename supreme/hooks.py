@@ -5,6 +5,8 @@ app_description = "Custome app for Supreme"
 app_email = "atul.sah7@gmail.com"
 app_license = "mit"
 
+required_apps = ["erpnext", "hrms", "india_compliance"]
+
 
 doctype_js = {
     "Batch": "public/js/batch_series.js",
